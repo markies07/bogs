@@ -1,0 +1,8 @@
+# private / local-only
+*.local.txt
+assets/bogs.png
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

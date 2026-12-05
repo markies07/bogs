@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c7e1f6">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Baby Zach's Christening · Photo Booth</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d2ae68' d='M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Nunito:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/guest.css">
+</head>
+<body class="guest">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div id="demoRibbon" class="demo-ribbon" hidden>Demo mode · not connected to Drive yet</div>
+
+  <!-- Reusable icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-baby" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="11" rx="21" ry="5.5" fill="none" stroke="#e2c27e" stroke-width="4"/>
+      <circle cx="17" cy="60" r="8" fill="#ffd8c4"/><circle cx="83" cy="60" r="8" fill="#ffd8c4"/>
+      <circle cx="50" cy="60" r="33" fill="#ffe7d8"/>
+      <path d="M16 56C14 31 32 22 50 22s36 9 34 34c-6-9-19-14-34-14S22 47 16 56z" fill="#a6c9e6"/>
+      <path d="M50 26l1.6 3.6 3.9.3-3 2.6 1 3.8L50 34.3l-3.4 2 1-3.8-3-2.6 3.9-.3z" fill="#fff"/>
+      <path d="M46 42q3 6 8 2" stroke="#a07a55" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M33 61q5 5 10 0M57 61q5 5 10 0" stroke="#3a4a5c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="31" cy="70" rx="6.5" ry="3.8" fill="#f7b3c0" opacity=".85"/>
+      <ellipse cx="69" cy="70" rx="6.5" ry="3.8" fill="#f7b3c0" opacity=".85"/>
+      <path d="M45 75q5 4.5 10 0" stroke="#3a4a5c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= SCREEN 1: WELCOME / NAME ================= -->
+  <main id="screen-welcome" class="screen" hidden>
+    <div class="card-wrap">
+      <div class="bunting" data-bunting="Zach" id="bunting1"></div>
+      <span class="card-sticker s-cloud" data-sticker="cloud" data-face="wink"></span>
+      <span class="card-sticker s-balloon" data-sticker="balloon" data-color="#f3dfae"></span>
+      <span class="card-sticker s-heart" data-sticker="heart"></span>
+      <div class="card welcome-card">
+        <div class="crest photo-crest"><svg><use href="#i-baby"/></svg><img src="assets/baby-round.jpg" alt="Baby Zach" width="240" height="240" decoding="async" onerror="this.remove()"><span class="halo" aria-hidden="true"></span><span class="heart-badge" data-icon="heartFill" aria-hidden="true"></span></div>
+        <p class="eyebrow" id="eventTitle">Holy Baptism</p>
+        <h1 class="script baby-name" id="babyName">Zach Iverson</h1>
+        <p class="event-meta" id="eventMeta" hidden></p>
+        <div class="divider"><i data-icon="starFill"></i></div>
+        <p class="lead" id="leadText">Help us capture Baby Zach's special day! You get <b id="maxShotsText">10 shots</b>, so make each one count</p>
+
+        <div id="inAppTip" class="tip" hidden>
+          <b>Tip:</b> Looks like this opened inside an app (Messenger/Facebook/Instagram). The camera works best in <b>Safari</b> or <b>Chrome</b>.
+          <br><button type="button" class="btn btn-ghost" id="copyLinkBtn"><i data-icon="copy"></i>Copy link</button>
+        </div>
+
+        <form id="nameForm" novalidate>
+          <fieldset>
+            <legend id="roleLegend">Who are you to Baby Zach?</legend>
+            <div class="roles" id="roles" role="radiogroup" aria-labelledby="roleLegend"></div>
+            <input id="customRole" class="text-input" type="text" maxlength="15" autocomplete="off"
+                   placeholder="e.g. Cousin, Neighbor" aria-label="What should we call you?" hidden>
+          </fieldset>
+
+          <label class="field-label" for="firstName">Your first name</label>
+          <input id="firstName" class="text-input" type="text" maxlength="20" autocomplete="given-name"
+                 autocapitalize="words" enterkeyhint="go" placeholder="e.g. Maria">
+
+          <p class="name-preview" id="namePreview" aria-live="polite"></p>
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="startBtn"><i data-icon="camera"></i><span>Start taking photos</span></button>
+          <p class="small-note" id="backWrap" hidden><button type="button" class="link-btn" id="backToCam">← Back to camera</button></p>
+          <p class="small-note note-icon"><i data-icon="cloud"></i>Every photo goes straight to the family's shared album</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= SCREEN 2: CAMERA ================= -->
+  <main id="screen-camera" class="screen camera-screen" hidden>
+    <header class="cam-top">
+      <button class="who-chip" id="whoChip" type="button" aria-label="Change your name">
+        <span class="avatar" id="whoAvatar"></span>
+        <span class="who-name" id="whoName"></span>
+        <span class="edit"><i data-icon="pencil"></i></span>
+      </button>
+      <div class="shots">
+        <div class="shot-dots" id="shotDots" aria-hidden="true"></div>
+        <span class="shots-left" id="shotsLeft" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <section class="viewfinder-wrap" id="vfWrap">
+      <div class="viewfinder" id="viewfinder">
+        <div class="vf-clip">
+          <video id="video" playsinline muted autoplay disablepictureinpicture></video>
+          <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+          <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+          <span class="vf-tag" id="vfTag"></span>
+          <div class="flash" id="flash"></div>
+          <button class="icon-btn torch-btn" id="torchBtn" type="button" aria-label="Flashlight" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+          </button>
+          <div class="cam-msg" id="camMsg" hidden></div>
+        </div>
+        <span class="vf-sticker cloud" data-sticker="cloud" data-face="happy"></span>
+        <span class="vf-sticker heart" data-sticker="heart"></span>
+        <span class="vf-sticker star" data-sticker="star"></span>
+      </div>
+    </section>
+
+    <footer class="cam-controls">
+      <button class="gallery-btn" id="galleryBtn" type="button" aria-label="See your photos">
+        <span class="ph" id="galleryPh"><i data-icon="image"></i></span>
+        <img id="lastThumb" alt="" hidden>
+        <span class="badge" id="pendingBadge" hidden></span>
+      </button>
+      <button class="shutter" id="shutter" type="button" aria-label="Take a photo">
+        <span><svg><use href="#i-star"/></svg></span>
+      </button>
+      <button class="icon-btn" id="flipBtn" type="button" aria-label="Switch camera (front/back)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 7h-3l-2-3H9L7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/>
+          <path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v1.7h-1.7M9.5 16.5v-1.7h1.7"/>
+        </svg>
+      </button>
+    </footer>
+    <p class="upload-status" id="uploadStatus" aria-live="polite"></p>
+  </main>
+
+  <!-- ================= REVIEW (after capture) ================= -->
+  <div class="overlay" id="review" hidden role="dialog" aria-modal="true" aria-label="Review your photo">
+    <div class="polaroid" id="polaroid">
+      <img id="reviewImg" alt="Your photo">
+      <p class="polaroid-caption" id="reviewCaption"></p>
+    </div>
+    <div class="review-actions">
+      <button class="btn btn-ghost" id="retakeBtn" type="button"><i data-icon="retake"></i>Retake</button>
+      <button class="btn btn-primary" id="keepBtn" type="button"><i data-icon="heartFill"></i>Keep it</button>
+    </div>
+    <p class="review-hint"><i data-icon="sparkleFill"></i>Retakes are free, only kept photos use a shot</p>
+  </div>
+
+  <!-- ================= MY SHOTS SHEET ================= -->
+  <div class="overlay sheet" id="mine" hidden role="dialog" aria-modal="true" aria-label="Your photos">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3><i data-icon="camera"></i>Your photos</h3>
+        <button class="close-x" id="mineClose" type="button" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div class="thumb-grid" id="mineGrid"></div>
+      <p class="small-note legend"><span class="lg-done"><i data-icon="check"></i></span>saved to the album <span class="lg-pending"><i data-icon="upload"></i></span>still uploading</p>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 3: DONE ================= -->
+  <main id="screen-done" class="screen" hidden>
+    <div class="card-wrap">
+      <div class="bunting" data-bunting="Zach" id="bunting2"></div>
+      <span class="card-sticker s-cloud" data-sticker="cloud" data-face="happy"></span>
+      <span class="card-sticker s-balloon" data-sticker="balloon" data-color="#bfe5d3"></span>
+      <span class="card-sticker s-heart" data-sticker="heart"></span>
+      <div class="card done-card">
+        <div class="crest photo-crest"><svg><use href="#i-baby"/></svg><img src="assets/baby-round.jpg" alt="Baby Zach" width="240" height="240" decoding="async" onerror="this.remove()"><span class="halo" aria-hidden="true"></span><span class="heart-badge" data-icon="heartFill" aria-hidden="true"></span></div>
+        <p class="eyebrow">With love &amp; thanks</p>
+        <h2 class="script" id="doneTitle">Thank you!</h2>
+        <span class="medal" id="medal"></span>
+        <p id="doneMsg">Thank you for being part of Baby Zach's christening!</p>
+        <div class="progress" aria-hidden="true"><div id="doneBar"></div></div>
+        <p class="done-status" id="doneStatus" aria-live="polite"></p>
+        <div class="thumb-grid" id="doneGrid"></div>
+        <div class="done-actions">
+          <a class="btn btn-primary btn-lg" id="driveBtn" href="#" rel="noopener" hidden><i data-icon="folder"></i>See all the photos</a>
+          <button class="btn btn-ghost" id="retryBtn" type="button" hidden><i data-icon="upload"></i>Try uploading again</button>
+        </div>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/decor.js"></script>
+  <script src="assets/guest.js"></script>
+</body>
+</html>
