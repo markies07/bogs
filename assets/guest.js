@@ -106,6 +106,11 @@
         mem.delete(id);
         const db = await open();
         if (db) { try { await run(db, "readwrite", (s) => s.delete(id)); } catch (e) { /* ignore */ } }
+      },
+      async clear() {
+        mem.clear();
+        const db = await open();
+        if (db) { try { await run(db, "readwrite", (s) => s.clear()); } catch (e) { /* ignore */ } }
       }
     };
   })();
@@ -875,10 +880,35 @@
     setInterval(() => { if (!S.uploading && S.shots.some((s) => s.st === "pending")) pump(); }, 15000);
   }
 
+  /* ---------------- ?reset=ADMIN_KEY : fresh shots for this phone (testing) ---------------- */
+  async function handleReset() {
+    let key = null;
+    try { key = new URLSearchParams(location.search).get("reset"); } catch (e) { /* ignore */ }
+    if (key == null) return false;
+    // remove the key from the address bar right away
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete("reset");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+
+    let ok = false;
+    try { const r = await API.list(key, 1e12); ok = !!(r && r.ok); } catch (e) { ok = false; }
+    if (!ok) {
+      toast("Reset link is not valid (wrong key or no connection)", "alert", 4000, true);
+      return false;
+    }
+    try { Object.values(K).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+    document.cookie = "zc_device=; max-age=0; path=/";
+    try { await Q.clear(); } catch (e) { /* ignore */ }
+    return true;
+  }
+
   async function init() {
     applyEventInfo();
     buildRoles();
     bind();
+    const wasReset = await handleReset();
 
     S.device = ensureDevice();
     S.profile = LS.get(K.profile, null);
@@ -892,6 +922,7 @@
       show("camera");
       if (used() > 0) toast(`Welcome back, ${greetName(S.profile)}! You have ${plural(remaining(), "shot")} left`, "wave", 3000, true);
     } else openWelcome(false);
+    if (wasReset) toast(`This phone was reset: ${plural(remaining(), "shot")} ready`, "checkCircle", 3500, true);
 
     pump();
     syncServer();

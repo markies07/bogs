@@ -420,6 +420,7 @@
   }
 
   function start() {
+    $("resetPhoneLink").href = "./?reset=" + encodeURIComponent(S.key);
     $("gate").hidden = true;
     $("dash").hidden = false;
     resetData();

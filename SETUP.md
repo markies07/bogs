@@ -77,9 +77,28 @@ Alternatives: GitHub Pages, Vercel, or Cloudflare Pages.
 1. Scan the QR with an **iPhone** and an **Android**. Take 2–3 photos.
 2. Check that they show up in the Drive folder and on the Mommy page.
 3. Refresh the phone and check that the shot count did not reset.
-4. In the Google Sheet *"Zach Christening – Photo Log"* (in Mommy's My Drive), **delete the test rows**,
-   and delete the test photos in Drive, so everything is clean for the event.
-   *(Deleting rows is only for testing. During the event itself, leave the sheet alone.)*
+4. Clean up before the event (see below).
+
+### Delete test photos and reset phones
+
+**A. Delete ALL test photos (Drive + Mommy page + shot counts):**
+
+1. Open your Apps Script project.
+2. If `resetAllPhotos` isn't there yet, paste the `resetAllPhotos` function from the bottom of
+   `apps-script/Code.gs` at the end of your script and **Save**.
+   *(Only paste that one function. If you paste the whole file, put your real `ADMIN_KEY` back.)*
+3. At the top, pick **`resetAllPhotos`** → **Run**. The log says `Done! Moved N photo(s) to Trash…`
+   - Photos go to Drive's **Trash**, so you can restore them for 30 days.
+   - No new deployment is needed. Running it from the editor works right away.
+4. The Mommy page clears itself within a few seconds.
+
+**B. Reset the shot counter on a phone you tested with:**
+
+- Open the Mommy page on that phone → scroll to the bottom → **Testing tools** → **Reset shots on this phone**.
+- Or open `https://your-site/?reset=YOUR_ADMIN_KEY` on that phone.
+- The phone gets a fresh set of shots and asks for the name again.
+
+> Never run `resetAllPhotos` during the event. It deletes everyone's photos.
 
 ---
 
@@ -109,4 +128,5 @@ Alternatives: GitHub Pages, Vercel, or Cloudflare Pages.
 - The Drive folder is "Anyone with the link → Viewer" because guests are redirected there.
   Anyone with the link can see the photos (but can't edit or delete them).
 - **Don't delete rows** in the Photo Log sheet during the event. If needed, delete the photo in Drive instead.
+- Guests' phones can't reset themselves. The reset link only works with the admin key.
 - A free Google account easily handles a typical christening (dozens of guests, hundreds of photos).

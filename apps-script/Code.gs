@@ -248,3 +248,32 @@ function trash_(file) {
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* =========================================================
+   TESTING ONLY: delete every photo and start fresh.
+   Pick "resetAllPhotos" at the top of the editor → Run.
+   Photos go to Drive's Trash (you can still restore them for 30 days),
+   and the Photo Log sheet is emptied so every phone gets 10 shots again.
+   Don't run this during the event!
+   ========================================================= */
+function resetAllPhotos() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sheet = getSheet_();
+    const last = sheet.getLastRow();
+    let trashed = 0;
+    if (last >= 2) {
+      const ids = sheet.getRange(2, COL.fileId, last - 1, 1).getValues();
+      ids.forEach(function (r) {
+        const id = String(r[0] || '');
+        if (!id) return;
+        try { DriveApp.getFileById(id).setTrashed(true); trashed++; } catch (e) { /* already gone */ }
+      });
+      sheet.getRange(2, 1, last - 1, HEADERS.length).clearContent();
+    }
+    Logger.log('Done! Moved ' + trashed + ' photo(s) to Trash and cleared the Photo Log.');
+  } finally {
+    lock.releaseLock();
+  }
+}

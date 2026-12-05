@@ -191,3 +191,74 @@
 .ss-close { position: absolute; top: 16px; right: 16px; opacity: 0; transition: opacity .3s; }
 .slideshow:hover .ss-close, .ss-close:focus-visible { opacity: 1; }
 .ss-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--blue-700); font-size: clamp(24px, 3vw, 44px); font-family: var(--font-fun); font-weight: 600; }
+
+/* ---------- chips: no visible scrollbar ---------- */
+.chips { scrollbar-width: none; -ms-overflow-style: none; }
+.chips::-webkit-scrollbar { display: none; }
+.btn-label-short { display: none; }
+
+/* ---------- testing tools ---------- */
+.tools-box {
+  margin: 46px auto 0; max-width: 520px; background: rgba(255, 255, 255, .85); border-radius: 20px;
+  padding: 12px 18px; box-shadow: var(--shadow); text-align: center; font-size: 14px; color: var(--ink-soft);
+}
+.tools-box summary {
+  cursor: pointer; font-family: var(--font-fun); font-weight: 600; color: var(--blue-700); list-style: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tools-box summary::-webkit-details-marker { display: none; }
+.tools-box[open] summary { margin-bottom: 8px; }
+.tools-box p { margin: 6px 0 12px; line-height: 1.5; }
+.tools-box .tools-note { font-size: 12.5px; margin: 12px 0 4px; }
+
+/* ---------- phones: compact, no squeezing ---------- */
+@media (max-width: 600px) {
+  .dash { padding-left: 14px; padding-right: 14px; }
+  .dash-bunting { margin-bottom: -2px; }
+  .dash-head { gap: 12px; margin-bottom: 14px; }
+  .title-row { gap: 12px; }
+  .crest.small-crest { width: 68px; height: 68px; margin-top: 12px; }
+  .small-crest .halo { width: 36px; height: 10px; top: -11px; border-width: 3px; }
+  .small-crest .heart-badge { width: 24px; height: 24px; }
+  .small-crest .heart-badge .ic { width: 13px; height: 13px; }
+  .title-block .eyebrow { font-size: 10.5px; letter-spacing: .14em; }
+  .title-block h1 { font-size: 42px; }
+  .sub { font-size: 15px; gap: 8px; }
+  .live { padding: 3px 9px; font-size: 11px; }
+
+  .head-actions { gap: 10px; padding-bottom: 0; }
+  .head-actions .btn { min-height: 44px; font-size: 15px; padding: 8px 12px; white-space: nowrap; gap: 6px; }
+  .head-actions .btn svg { width: 18px; height: 18px; }
+  .btn-label-long { display: none; }
+  .btn-label-short { display: inline; }
+
+  .stats { gap: 8px; margin-bottom: 14px; }
+  .stat {
+    padding: 10px 6px 9px; border-radius: 18px; min-height: 0; text-align: center; align-items: center;
+    box-shadow: var(--shadow), 0 0 0 3px rgba(255, 255, 255, .7);
+  }
+  .stat-emo { position: static; translate: none; width: 30px; height: 30px; margin-bottom: 4px; }
+  .stat-emo .ic { width: 16px; height: 16px; }
+  .stat b { font-size: 18px; white-space: nowrap; }
+  .stat > span:last-child { font-size: 11px; line-height: 1.2; }
+
+  .chips { padding: 2px 2px 8px; margin-bottom: 4px; }
+  .chip { font-size: 14px; padding: 6px 12px; }
+
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .pcard { padding: 7px 7px 3px; }
+  .pcard::before { width: 54px; height: 17px; top: -9px; }
+  .pcard figcaption { flex-direction: column; align-items: center; gap: 0; padding: 6px 2px 4px; }
+  .pcard .who { font-size: 19px; max-width: 100%; }
+  .pcard time { font-size: 11px; }
+  .pcard .new { font-size: 10.5px; padding: 3px 8px; top: -8px; right: -6px; }
+}
+@media (max-width: 360px) {
+  .title-block h1 { font-size: 36px; }
+  .crest.small-crest { width: 58px; height: 58px; }
+  .stat b { font-size: 16px; }
+  .stat > span:last-child { font-size: 10px; }
+  .head-actions .btn { font-size: 14px; padding: 8px 10px; }
+  .tools-box { padding: 12px 12px; }
+  .tools-box .btn { font-size: 14px; padding: 8px 14px; white-space: nowrap; }
+}
